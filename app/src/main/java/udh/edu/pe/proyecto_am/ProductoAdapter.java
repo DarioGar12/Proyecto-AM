@@ -3,25 +3,25 @@ package udh.edu.pe.proyecto_am;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
-import java.util.Properties;
+import java.util.Locale;
 
 public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder> {
 
-    public interface
-    onProductoClickListener {
+    public interface OnProductoClickListener {
         void onProductoClick(Producto producto);
     }
 
-    private ArrayList<Producto> listaProductos;
-    private onProductoClickListener listener;
+    private final ArrayList<Producto> listaProductos;
+    private final OnProductoClickListener listener;
 
     public ProductoAdapter(
-            ArrayList<Producto> listaProductos, View.OnClickListener listener){
+            ArrayList<Producto> listaProductos, OnProductoClickListener listener) {
         this.listaProductos = listaProductos;
         this.listener = listener;
     }
@@ -34,10 +34,33 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         View vista =
                 LayoutInflater.from(parent.getContext()).inflate(R.layout.item_producto, parent, false);
         return new ProductoViewHolder(vista);
-        }
-        @Override
-    public void onBindViewHolder(
-            @NonNull ProductoViewHolder
-            holder, int position)
+    }
 
+    @Override
+    public void onBindViewHolder(@NonNull ProductoViewHolder holder, int position) {
+        Producto producto = listaProductos.get(position);
+        holder.tvNombre.setText(producto.getNombre());
+        holder.tvCategoria.setText(producto.getCategoria());
+        holder.tvPrecioCantidad.setText(String.format(Locale.getDefault(),
+                "Precio: S/ %.2f | Stock: %d", producto.getPrecio(), producto.getCantidad()));
+        holder.itemView.setOnClickListener(v -> listener.onProductoClick(producto));
+    }
+
+    @Override
+    public int getItemCount() {
+        return listaProductos.size();
+    }
+
+    static class ProductoViewHolder extends RecyclerView.ViewHolder {
+        private final TextView tvNombre;
+        private final TextView tvCategoria;
+        private final TextView tvPrecioCantidad;
+
+        ProductoViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvNombre = itemView.findViewById(R.id.tvNombre);
+            tvCategoria = itemView.findViewById(R.id.tvCategoria);
+            tvPrecioCantidad = itemView.findViewById(R.id.tcPrecioCantidad);
+        }
+    }
 }
