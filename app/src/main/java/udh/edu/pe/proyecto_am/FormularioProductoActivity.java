@@ -8,6 +8,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class FormularioProductoActivity extends AppCompatActivity {
+    public static final String EXTRA_ID = "udh.edu.pe.proyecto_am.PRODUCTO_ID";
+    private final ProductoNegocio negocio = new ProductoNegocio();
+    private long idProducto;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,33 +24,52 @@ public class FormularioProductoActivity extends AppCompatActivity {
         Button btnGuardar = findViewById(R.id.btnGuardar);
         Button btnCancelar = findViewById(R.id.btnCancelar);
 
+        idProducto = getIntent().getLongExtra(EXTRA_ID, 0);
+        if (idProducto > 0) {
+            Producto producto = DatosProductos.obtenerRepositorio(this).buscarPorId(idProducto);
+            if (producto != null) {
+                etNombre.setText(producto.getNombre());
+                etCategoria.setText(producto.getCategoria());
+                etPrecio.setText(String.valueOf(producto.getPrecio()));
+                etCantidad.setText(String.valueOf(producto.getCantidad()));
+                btnGuardar.setText("Actualizar");
+            }
+        }
+
         btnGuardar.setOnClickListener(v -> {
             String nombre = etNombre.getText().toString().trim();
             String categoria = etCategoria.getText().toString().trim();
             String precioTexto = etPrecio.getText().toString().trim().replace(',', '.');
             String cantidadTexto = etCantidad.getText().toString().trim();
-
-            if (nombre.isEmpty() || categoria.isEmpty() || precioTexto.isEmpty()
-                    || cantidadTexto.isEmpty()) {
-                Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show();
+            String error = negocio.validar(nombre, categoria, precioTexto, cantidadTexto);
+            if (error != null) {
+                Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
                 return;
             }
 
             try {
-                double precio = Double.parseDouble(precioTexto);
-                int cantidad = Integer.parseInt(cantidadTexto);
-                if (!Double.isFinite(precio) || precio < 0 || cantidad < 0) {
-                    Toast.makeText(this, "El precio y la cantidad deben ser validos",
-                            Toast.LENGTH_SHORT).show();
-                    return;
+                Producto producto = negocio.crear(nombre, categoria, precioTexto, cantidadTexto);
+                if (idProducto > 0) {
+                    Producto actualizado = new Producto(
+                            idProducto, producto.getNombre(), producto.getCategoria(),
+                            producto.getPrecio(), producto.getCantidad());
+                    if (!DatosProductos.obtenerRepositorio(this).actualizar(actualizado)) {
+                        Toast.makeText(this, "No se pudo actualizar el producto",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    Toast.makeText(this, "Producto actualizado", Toast.LENGTH_SHORT).show();
+                } else {
+                    if (DatosProductos.obtenerRepositorio(this).crear(producto) < 0) {
+                        Toast.makeText(this, "No se pudo guardar el producto",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    Toast.makeText(this, "Producto guardado", Toast.LENGTH_SHORT).show();
                 }
-
-                DatosProductos.agregarProducto(
-                        new Producto(nombre, categoria, precio, cantidad));
-                Toast.makeText(this, "Producto guardado", Toast.LENGTH_SHORT).show();
                 finish();
-            } catch (NumberFormatException e) {
-                Toast.makeText(this, "Ingresa un precio y una cantidad validos",
+            } catch (IllegalArgumentException e) {
+                Toast.makeText(this, e.getMessage(),
                         Toast.LENGTH_SHORT).show();
             }
         });

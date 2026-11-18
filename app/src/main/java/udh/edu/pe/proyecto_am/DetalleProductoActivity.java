@@ -1,6 +1,7 @@
 package udh.edu.pe.proyecto_am;
 
 import android.os.Bundle;
+import android.content.Intent;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -8,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class DetalleProductoActivity extends AppCompatActivity {
 
+    public static final String EXTRA_ID = "udh.edu.pe.proyecto_am.PRODUCTO_ID";
     public static final String EXTRA_NOMBRE = "udh.edu.pe.proyecto_am.NOMBRE";
     public static final String EXTRA_CATEGORIA = "udh.edu.pe.proyecto_am.CATEGORIA";
     public static final String EXTRA_PRECIO = "udh.edu.pe.proyecto_am.PRECIO";
@@ -31,6 +33,9 @@ public class DetalleProductoActivity extends AppCompatActivity {
         TextView tvPrecio = findViewById(R.id.DetallePrecio);
         TextView tvCantidad = findViewById(R.id.DetalleCantidad);
         Button btnVolver = findViewById(R.id.btnVolver);
+        Button btnEditar = findViewById(R.id.btnEditar);
+        Button btnEliminar = findViewById(R.id.btnEliminar);
+        long id = getIntent().getLongExtra(EXTRA_ID, 0);
 
         tvNombre.setText(nombre);
         tvCategoria.setText("Categoria: " + categoria);
@@ -38,5 +43,23 @@ public class DetalleProductoActivity extends AppCompatActivity {
                 getIntent().getDoubleExtra(EXTRA_PRECIO, 0)));
         tvCantidad.setText("Stock: " + getIntent().getIntExtra(EXTRA_CANTIDAD, 0));
         btnVolver.setOnClickListener(v -> finish());
+        btnEditar.setOnClickListener(v -> {
+            Intent intent = new Intent(this, FormularioProductoActivity.class);
+            intent.putExtra(FormularioProductoActivity.EXTRA_ID, id);
+            startActivity(intent);
+        });
+        btnEliminar.setOnClickListener(v -> new android.app.AlertDialog.Builder(this)
+                .setTitle("Eliminar producto")
+                .setMessage("¿Quieres eliminar " + nombre + "?")
+                .setPositiveButton("Eliminar", (dialog, which) -> {
+                    if (DatosProductos.obtenerRepositorio(this).eliminar(id)) {
+                        finish();
+                    } else {
+                        android.widget.Toast.makeText(this, "No se pudo eliminar el producto",
+                                android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show());
     }
 }

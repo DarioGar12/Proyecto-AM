@@ -51,6 +51,12 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         return listaProductos.size();
     }
 
+    public void actualizar(ArrayList<Producto> productos) {
+        listaProductos.clear();
+        listaProductos.addAll(productos);
+        notifyDataSetChanged();
+    }
+
     static class ProductoViewHolder extends RecyclerView.ViewHolder {
         private final TextView tvNombre;
         private final TextView tvCategoria;
