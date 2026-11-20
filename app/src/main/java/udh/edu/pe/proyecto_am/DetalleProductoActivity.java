@@ -7,6 +7,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
+
 public class DetalleProductoActivity extends AppCompatActivity {
 
     public static final String EXTRA_ID = "udh.edu.pe.proyecto_am.PRODUCTO_ID";
@@ -32,6 +34,8 @@ public class DetalleProductoActivity extends AppCompatActivity {
         TextView tvCategoria = findViewById(R.id.tvDetalleCategoria);
         TextView tvPrecio = findViewById(R.id.DetallePrecio);
         TextView tvCantidad = findViewById(R.id.DetalleCantidad);
+        TextView tvEstadoStock = findViewById(R.id.tvEstadoStock);
+        TextView tvValorProducto = findViewById(R.id.tvValorProducto);
         Button btnVolver = findViewById(R.id.btnVolver);
         Button btnEditar = findViewById(R.id.btnEditar);
         Button btnEliminar = findViewById(R.id.btnEliminar);
@@ -42,6 +46,19 @@ public class DetalleProductoActivity extends AppCompatActivity {
         tvPrecio.setText(String.format(java.util.Locale.getDefault(), "Precio: S/ %.2f",
                 getIntent().getDoubleExtra(EXTRA_PRECIO, 0)));
         tvCantidad.setText("Stock: " + getIntent().getIntExtra(EXTRA_CANTIDAD, 0));
+        Producto producto = new Producto(
+                id,
+                nombre,
+                categoria,
+                getIntent().getDoubleExtra(EXTRA_PRECIO, 0),
+                getIntent().getIntExtra(EXTRA_CANTIDAD, 0));
+        ProductoNegocio negocio = new ProductoNegocio();
+        tvEstadoStock.setText("Estado: " + negocio.obtenerEstadoStock(producto));
+        ArrayList<Producto> productoUnico = new ArrayList<>();
+        productoUnico.add(producto);
+        tvValorProducto.setText(String.format(java.util.Locale.getDefault(),
+                "Valor en inventario: S/ %.2f",
+                negocio.calcularValorInventario(productoUnico)));
         btnVolver.setOnClickListener(v -> finish());
         btnEditar.setOnClickListener(v -> {
             Intent intent = new Intent(this, FormularioProductoActivity.class);

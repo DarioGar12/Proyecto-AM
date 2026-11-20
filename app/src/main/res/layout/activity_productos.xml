@@ -21,6 +21,17 @@
         android:text="Agregar producto"/>
 
     <TextView
+        android:id="@+id/tvResumenInventario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="?android:attr/colorBackgroundFloating"
+        android:gravity="center"
+        android:padding="12dp"
+        android:text="0 productos | 0 disponibles | Valor: S/ 0.00"
+        android:textStyle="bold"/>
+
+    <TextView
         android:id="@+id/tvProductosVacio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

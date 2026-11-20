@@ -1,5 +1,7 @@
 package udh.edu.pe.proyecto_am;
 
+import java.util.ArrayList;
+
 public class ProductoNegocio {
     private static final int STOCK_MAXIMO = 100000;
     private static final double PRECIO_MAXIMO = 1000000.0;
@@ -45,5 +47,42 @@ public class ProductoNegocio {
 
     public boolean tieneStock(Producto producto) {
         return producto != null && producto.getCantidad() > 0;
+    }
+
+    public int contarConStock(ArrayList<Producto> productos) {
+        int disponibles = 0;
+        if (productos != null) {
+            for (Producto producto : productos) {
+                if (tieneStock(producto)) {
+                    disponibles++;
+                }
+            }
+        }
+        return disponibles;
+    }
+
+    public double calcularValorInventario(ArrayList<Producto> productos) {
+        double valor = 0.0;
+        if (productos != null) {
+            for (Producto producto : productos) {
+                if (producto != null) {
+                    valor += producto.getPrecio() * producto.getCantidad();
+                }
+            }
+        }
+        return valor;
+    }
+
+    public String obtenerEstadoStock(Producto producto) {
+        if (producto == null) {
+            return "Sin datos";
+        }
+        if (producto.getCantidad() == 0) {
+            return "Agotado";
+        }
+        if (producto.getCantidad() <= 5) {
+            return "Stock bajo";
+        }
+        return "Disponible";
     }
 }

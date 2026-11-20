@@ -16,6 +16,8 @@ public class ProductosActivity extends AppCompatActivity {
 
     private ProductoAdapter adapter;
     private TextView tvVacio;
+    private TextView tvResumenInventario;
+    private final ProductoNegocio negocio = new ProductoNegocio();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,6 +25,7 @@ public class ProductosActivity extends AppCompatActivity {
         setContentView(R.layout.activity_productos);
 
         tvVacio = findViewById(R.id.tvProductosVacio);
+        tvResumenInventario = findViewById(R.id.tvResumenInventario);
         RecyclerView recyclerProductos = findViewById(R.id.recyclerProductos);
         recyclerProductos.setLayoutManager(new LinearLayoutManager(this));
         adapter = new ProductoAdapter(DatosProductos.obtenerProductos(this), producto -> {
@@ -48,6 +51,11 @@ public class ProductosActivity extends AppCompatActivity {
             ArrayList<Producto> productos = DatosProductos.obtenerProductos(this);
             adapter.actualizar(productos);
             tvVacio.setVisibility(productos.isEmpty() ? View.VISIBLE : View.GONE);
+            tvResumenInventario.setText(String.format(java.util.Locale.getDefault(),
+                    "%d productos | %d disponibles | Valor: S/ %.2f",
+                    productos.size(),
+                    negocio.contarConStock(productos),
+                    negocio.calcularValorInventario(productos)));
         }
     }
 }
