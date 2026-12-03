@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_background">#FF101827</color>
+    <color name="card_background">#FF1E293B</color>
+    <color name="text_primary">#FFF1F5F9</color>
+    <color name="text_muted">#FFCBD5E1</color>
+    <color name="divider">#FF334155</color>
+    <color name="stock_agotado_fondo">#FF4A2020</color>
+    <color name="stock_bajo_fondo">#FF4A351F</color>
+    <color name="stock_disponible_fondo">#FF1F402B</color>
+</resources>

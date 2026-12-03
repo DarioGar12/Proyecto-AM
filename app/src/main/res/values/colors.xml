@@ -2,4 +2,18 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="blue_primary">#1565C0</color>
+    <color name="blue_dark">#0D47A1</color>
+    <color name="green_secondary">#2E7D32</color>
+    <color name="page_background">#FFF7F9FC</color>
+    <color name="card_background">#FFFFFFFF</color>
+    <color name="text_muted">#FF546E7A</color>
+    <color name="text_primary">#FF172B4D</color>
+    <color name="divider">#FFE3E8EF</color>
+    <color name="danger">#FFC62828</color>
+    <color name="warning">#FFEF6C00</color>
+    <color name="success">#FF2E7D32</color>
+    <color name="stock_agotado_fondo">#FFFFE5E5</color>
+    <color name="stock_bajo_fondo">#FFFFF3E0</color>
+    <color name="stock_disponible_fondo">#FFE8F5E9</color>
 </resources>

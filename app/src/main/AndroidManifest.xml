@@ -13,16 +13,16 @@
         android:theme="@style/Theme.ProyectoAM"
         tools:targetApi="31">
         <activity
-            android:name=".DetalleProductoActivity"
+            android:name=".ui.activities.DetalleProductoActivity"
             android:exported="false" />
         <activity
-            android:name=".FormularioProductoActivity"
+            android:name=".ui.activities.FormularioProductoActivity"
             android:exported="false" />
         <activity
-            android:name=".ProductosActivity"
+            android:name=".ui.activities.ProductosActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.activities.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
