@@ -1,4 +1,4 @@
-package udh.edu.pe.proyecto_am;
+package udh.edu.pe.proyecto_am.ui.activities;
 
 import android.os.Bundle;
 import android.content.Intent;
@@ -11,6 +11,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import udh.edu.pe.proyecto_am.R;
+import udh.edu.pe.proyecto_am.business.ProductoNegocio;
+import udh.edu.pe.proyecto_am.data.DatosProductos;
+import udh.edu.pe.proyecto_am.model.Producto;
+import udh.edu.pe.proyecto_am.ui.adapters.ProductoAdapter;
 
 public class ProductosActivity extends AppCompatActivity {
 
@@ -31,10 +36,6 @@ public class ProductosActivity extends AppCompatActivity {
         adapter = new ProductoAdapter(DatosProductos.obtenerProductos(this), producto -> {
             Intent intent = new Intent(this, DetalleProductoActivity.class);
             intent.putExtra(DetalleProductoActivity.EXTRA_ID, producto.getId());
-            intent.putExtra(DetalleProductoActivity.EXTRA_NOMBRE, producto.getNombre());
-            intent.putExtra(DetalleProductoActivity.EXTRA_CATEGORIA, producto.getCategoria());
-            intent.putExtra(DetalleProductoActivity.EXTRA_PRECIO, producto.getPrecio());
-            intent.putExtra(DetalleProductoActivity.EXTRA_CANTIDAD, producto.getCantidad());
             startActivity(intent);
         });
         recyclerProductos.setAdapter(adapter);

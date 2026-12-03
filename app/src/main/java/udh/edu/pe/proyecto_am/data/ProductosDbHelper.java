@@ -1,4 +1,4 @@
-package udh.edu.pe.proyecto_am;
+package udh.edu.pe.proyecto_am.data;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;

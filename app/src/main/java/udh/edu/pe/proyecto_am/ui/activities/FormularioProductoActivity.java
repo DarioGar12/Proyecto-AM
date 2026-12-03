@@ -1,4 +1,4 @@
-package udh.edu.pe.proyecto_am;
+package udh.edu.pe.proyecto_am.ui.activities;
 
 import android.os.Bundle;
 import android.widget.Button;
@@ -6,6 +6,10 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import udh.edu.pe.proyecto_am.R;
+import udh.edu.pe.proyecto_am.business.ProductoNegocio;
+import udh.edu.pe.proyecto_am.data.DatosProductos;
+import udh.edu.pe.proyecto_am.model.Producto;
 
 public class FormularioProductoActivity extends AppCompatActivity {
     public static final String EXTRA_ID = "udh.edu.pe.proyecto_am.PRODUCTO_ID";

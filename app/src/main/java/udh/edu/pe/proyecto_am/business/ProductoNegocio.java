@@ -1,4 +1,6 @@
-package udh.edu.pe.proyecto_am;
+package udh.edu.pe.proyecto_am.business;
+
+import udh.edu.pe.proyecto_am.model.Producto;
 
 import java.util.ArrayList;
 

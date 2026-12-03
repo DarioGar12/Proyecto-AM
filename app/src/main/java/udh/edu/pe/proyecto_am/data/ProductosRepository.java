@@ -1,4 +1,4 @@
-package udh.edu.pe.proyecto_am;
+package udh.edu.pe.proyecto_am.data;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
 import java.util.ArrayList;
+import udh.edu.pe.proyecto_am.model.Producto;
 
 public class ProductosRepository {
     private final ProductosDbHelper dbHelper;

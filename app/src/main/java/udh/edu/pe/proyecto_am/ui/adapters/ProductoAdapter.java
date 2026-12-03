@@ -1,4 +1,4 @@
-package udh.edu.pe.proyecto_am;
+package udh.edu.pe.proyecto_am.ui.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +10,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import androidx.core.content.ContextCompat;
+import udh.edu.pe.proyecto_am.R;
+import udh.edu.pe.proyecto_am.model.Producto;
 
 public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder> {
 
@@ -43,6 +46,27 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         holder.tvCategoria.setText(producto.getCategoria());
         holder.tvPrecioCantidad.setText(String.format(Locale.getDefault(),
                 "Precio: S/ %.2f | Stock: %d", producto.getPrecio(), producto.getCantidad()));
+        String estado;
+        int estadoColor;
+        int fondoColor;
+        if (producto.getCantidad() == 0) {
+            estado = "Agotado";
+            estadoColor = R.color.danger;
+            fondoColor = R.color.stock_agotado_fondo;
+        } else if (producto.getCantidad() <= 5) {
+            estado = "Stock bajo";
+            estadoColor = R.color.warning;
+            fondoColor = R.color.stock_bajo_fondo;
+        } else {
+            estado = "Disponible";
+            estadoColor = R.color.success;
+            fondoColor = R.color.stock_disponible_fondo;
+        }
+        holder.tvEstadoStock.setText(estado);
+        holder.tvEstadoStock.setTextColor(ContextCompat.getColor(holder.itemView.getContext(),
+                estadoColor));
+        holder.tvEstadoStock.setBackgroundColor(ContextCompat.getColor(
+                holder.itemView.getContext(), fondoColor));
         holder.itemView.setOnClickListener(v -> listener.onProductoClick(producto));
     }
 
@@ -61,12 +85,14 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         private final TextView tvNombre;
         private final TextView tvCategoria;
         private final TextView tvPrecioCantidad;
+        private final TextView tvEstadoStock;
 
         ProductoViewHolder(@NonNull View itemView) {
             super(itemView);
             tvNombre = itemView.findViewById(R.id.tvNombre);
             tvCategoria = itemView.findViewById(R.id.tvCategoria);
             tvPrecioCantidad = itemView.findViewById(R.id.tcPrecioCantidad);
+            tvEstadoStock = itemView.findViewById(R.id.tvEstadoStock);
         }
     }
 }

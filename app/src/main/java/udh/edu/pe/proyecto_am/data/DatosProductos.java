@@ -1,8 +1,9 @@
-package udh.edu.pe.proyecto_am;
+package udh.edu.pe.proyecto_am.data;
 
 import android.content.Context;
 
 import java.util.ArrayList;
+import udh.edu.pe.proyecto_am.model.Producto;
 
 public class DatosProductos {
     private static ProductosRepository repository;
